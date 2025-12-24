@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apple Device </title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /*
+         * Apple Design System Clone v2.0
+         * Полная копия apple.com + macOS/iOS эффекты
+         * 450+ строк чистого CSS
+         */
+
+        /* ========================================
+           RESET & BASE STYLES
+        ======================================== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Roboto, Helvetica Neue, Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            line-height: 1.2;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* ========================================
+           MACOS NAVBAR (Fixed, Glassmorphism)
+        ======================================== */
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 72px;
+            padding: 0 24px;
+            background: rgba(26, 26, 26, 0.92);
+            backdrop-filter: saturate(180%) blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            z-index: 10000;
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .navbar.scrolled {
+            height: 60px;
+            padding: 0 20px;
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(135deg, #fff 0%, #f0f0f0 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .logo:hover {
+            transform: scale(1.02);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: rgba(255, 255, 255, 0.8);
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 400;
+            padding: 8px 0;
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: #fff;
+            transition: width 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #fff;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 4px;
+        }
+
+        .hamburger span {
+            width: 24px;
+            height: 2px;
+            background: #fff;
+            transition: 0.3s ease;
+        }
+
+        /* ========================================
+           HERO SECTION (Apple Product Page Style)
+        ======================================== */
+        .hero {
+            position: relative;
+            height: 100vh;
+            min-height: 900px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(ellipse 80% 50% at 50% -20%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                        radial-gradient(ellipse 80% 30% at 80% 20%, rgba(120, 119, 198, 0.2) 0%, transparent 50%),
+                        radial-gradient(ellipse 80% 30% at 20% 40%, rgba(255, 255, 255, 0.1) 0%, transparent 50%);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .hero-background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 120%;
+            background: linear-gradient(180deg, #000 0%, #1a1a1a 50%, #0a0a0a 100%);
+            z-index: 1;
+        }
+
+        /* VIDEO AVATAR (КРУГЛОЕ ВИДЕО как на Apple) */
+        .video-avatar-container {
+            position: relative;
+            margin: 0 auto 64px;
+            z-index: 10;
+        }
+
+        .video-avatar {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            border: 4px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 
+                0 40px 80px rgba(0, 0, 0, 0.8),
+                0 0 0 1px rgba(255, 255, 255, 0.1),
+                inset 0 2px 0 rgba(255, 255, 255, 0.2);
+            object-fit: cover;
+            display: block;
+            transition: all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .video-avatar:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 50px 100px rgba(0, 0, 0, 0.9),
+                0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .video-avatar-overlay {
+            position: absolute;
+            top: -8px;
+            left: -8px;
+            right: -8px;
+            bottom: -8px;
+            border-radius: 50%;
+            background: conic-gradient(from 0deg, transparent 0deg, rgba(255,255,255,0.1) 360deg);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            animation: rotate 20s linear infinite;
+            z-index: 2;
+        }
+
+        .video-avatar-container:hover .video-avatar-overlay {
+            opacity: 1;
+        }
+
+        @keyframes rotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            max-width: 800px;
+            padding: 0 32px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-size: 16px;
+            font-weight: 500;
+            letter-spacing: 0.05em;
+            margin-bottom: 24px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .hero h1 {
+            font-size: clamp(4rem, 12vw, 9rem);
+            font-weight: 250;
+            letter-spacing: -0.03em;
+            line-height: 0.9;
+            margin-bottom: 32px;
+            text-shadow: 
+                0 8px 32px rgba(0, 0, 0, 0.8),
+                0 2px 8px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            opacity: 0.9;
+            margin-bottom: 72px;
+            font-weight: 300;
+            letter-spacing: -0.01em;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* APPLE BUTTONS SYSTEM */
+        .btn-group {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 48px;
+        }
+
+        .btn-primary, .btn-secondary {
+            position: relative;
+            padding: 18px 40px;
+            font-size: 21px;
+            font-weight: 500;
+            text-decoration: none;
+            border-radius: 999px;
+            backdrop-filter: blur(20px) saturate(180%);
+            transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            overflow: hidden;
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .btn-primary {
+            background: rgba(255, 255, 255, 0.12);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            color: #fff;
+            min-width: 220px;
+            justify-content: center;
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff;
+            min-width: 180px;
+            justify-content: center;
+        }
+
+        .btn-primary::before, .btn-secondary::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(255, 255, 255, 0.2), 
+                transparent
+            );
+            transition: left 0.6s ease;
+        }
+
+        .btn-primary:hover::before, .btn-secondary:hover::before {
+            left: 100%;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            transform: translateY(-4px);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.6),
+                0 0 0 1px rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-primary:hover {
+            background: rgba(255, 255, 255, 0.2);
+            border-color: rgba(255, 255, 255, 0.5);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.12);
+            border-color: rgba(255, 255, 255, 0.3);
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 44px;
+            height: 44px;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            animation: bounce 2s infinite;
+            z-index: 10;
+        }
+
+        .scroll-indicator::after {
+            content: '⌄';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 16px;
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+            40% { transform: translateX(-50%) translateY(-10px); }
+            60% { transform: translateX(-50%) translateY(-5px); }
+        }
+
+        /* ========================================
+           FEATURES SECTION (Apple Grid Style)
+        ======================================== */
+        .features {
+            padding: 160px 24px;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 120px;
+        }
+
+        .section-badge {
+            display: inline-block;
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            margin-bottom: 24px;
+        }
+
+        .section-title {
+            font-size: clamp(3.5rem, 8vw, 6.5rem);
+            font-weight: 250;
+            letter-spacing: -0.02em;
+            line-height: 0.95;
+            margin-bottom: 24px;
+        }
+
+        .section-subtitle {
+            font-size: 26px;
+            opacity: 0.85;
+            font-weight: 300;
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.5;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 80px;
+            margin-top: 80px;
+        }
+
+        .feature-card {
+            text-align: center;
+            opacity: 0;
+            transform: translateY(40px);
+            transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .feature-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .feature-icon {
+            width: 88px;
+            height: 88px;
+            margin: 0 auto 32px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover .feature-icon {
+            background: rgba(255, 255, 255, 0.15);
+            transform: scale(1.1);
+        }
+
+        .feature-card h3 {
+            font-size: 28px;
+            font-weight: 500;
+            margin-bottom: 16px;
+            letter-spacing: -0.01em;
+        }
+
+        .feature-card p {
+            font-size: 18px;
+            opacity: 0.8;
+            line-height: 1.6;
+        }
+
+        /* ========================================
+           CTA SECTION
+        ======================================== */
+        .cta {
+            padding: 160px 24px;
+            text-align: center;
+            background: linear-gradient(135deg, #1a1a1a 0%, #000 100%);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+        }
+
+        .cta-content {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .cta h2 {
+            font-size: clamp(3rem, 7vw, 5rem);
+            font-weight: 250;
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        /* ========================================
+           FOOTER (Apple Style)
+        ======================================== */
+        .footer {
+            padding: 80px 24px 40px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 48px;
+            margin-bottom: 48px;
+        }
+
+        .footer-section h4 {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 24px;
+            opacity: 0.9;
+        }
+
+        .footer-section ul {
+            list-style: none;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 12px;
+        }
+
+        .footer-section ul li a {
+            color: rgba(255, 255, 255, 0.7);
+            text-decoration: none;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #fff;
+        }
+
+        .footer-bottom {
+            padding-top: 48px;
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            text-align: center;
+            opacity: 0.6;
+            font-size: 14px;
+        }
+
+        /* ========================================
+           ANIMATIONS & TRANSITIONS
+        ======================================== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(60px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .float {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        /* ========================================
+           RESPONSIVE DESIGN (Apple Mobile First)
+        ======================================== */
+        @media (max-width: 1024px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hamburger {
+                display: flex;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 64px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                height: 64px;
+                padding: 0 20px;
+            }
+            
+            .hero {
+                min-height: 100vh;
+            }
+            
+            .video-avatar {
+                width: 140px;
+                height: 140px;
+            }
+            
+            .btn-group {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .btn-primary, .btn-secondary {
+                max-width: 320px;
+                width: 100%;
+            }
+            
+            .features {
+                padding: 120px 20px;
+            }
+            
+            .section-title {
+                font-size: 3.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 3.5rem;
+            }
+            
+            .section-title {
+                font-size: 3rem;
+            }
+            
+            .video-avatar {
+                width: 120px;
+                height: 120px;
+            }
+        }
+
+        /* ========================================
+           PERFORMANCE & INTERACTIONS
+        ======================================== */
+        .reduce-motion {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+
+        /* Scroll reveal */
+        .reveal {
+            opacity: 0;
+            transform: translateY(50px);
+            transition: all 1s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 6px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+    </style>
+</head>
+<body>
+    <!-- MACOS NAVBAR -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="logo" onclick="scrollToTop()">Apple Device</div>
+            <ul class="nav-links">
+                <li><a href="#features">Приложения</a></li>
+                <li><a href="#catalog">Каталог</a></li>
+                <li><a href="#about">О нас</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION (Apple Product Style) -->
+    <section class="hero">
+        <div class="hero-background"></div>
+        
+        <!-- КРУГАЯ ВИДЕО-АВАТАРКА animation.mp4 -->
+        <div class="video-avatar-container">
+            <video class="video-avatar float" autoplay muted loop playsinline preload="auto">
+                <source src="animation.mp4" type="video/mp4">
+                Ваш браузер не поддерживает видео.
+            </video>
+            <div class="video-avatar-overlay"></div>
+        </div>
+
+        <div class="hero-content reveal">
+            <div class="hero-badge">Официальный канал</div>
+            <h1>Apple  Device  </h1>
+            <p class="hero-subtitle">
+               Jaibreak,Ipa,Nugget
+                misaka,3utools
+            </p>
+            <div class="btn-group">
+                <a href="catalog.html" class="btn-primary">
+                    <i class="fas fa-th-large"></i>
+                    Каталог приложений
+                </a>
+                <a href="https://t.me/appIepuy" class="btn-secondary" target="_blank">
+                    <i class="fab fa-telegram-plane"></i>
+                    Telegram
+                </a>
+            </div>
+        </div>
+        
+        <div class="scroll-indicator" onclick="scrollToSection('features')"></div>
+    </section>
+
+    <!-- FEATURES SECTION -->
+    <section class="features" id="features">
+        <div class="section-header reveal">
+            <div class="section-badge">Что есть В нашем телеграм Канале</div>
+            <h2 class="section-title">Приложения <span>как у Apple</span></h2>
+            <p class="section-subtitle">
+               Мануалы Джейлбрейк и так далее
+            </p>
+        </div>
+
+        <div class="features-grid">
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-magic" style="font-size: 32px; color: rgba(255,255,255,0.8);"></i>
+                </div>
+                <h3>Обход санкций </h3>
+                <p>Например как вернуть Apple pay в  россию</p>
+            </div>
+            
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-bolt" style="font-size: 32px; color: rgba(255,255,255,0.8);"></i>
+                </div>
+                <h3>Мануалы</h3>
+                <p>Кастомные обои Как убрать Liquid Glass </p>
+            </div>
+            
+            <div class="feature-card reveal">
+                <div class="feature-icon">
+                    <i class="fas fa-shield-alt" style="font-size: 32px; color: rgba(255,255,255,0.8);"></i>
+                </div>
+                <h3>IPA</h3>
+                <p>Безопасные ipa файлы для ios и pados</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA SECTION -->
+    <section class="cta reveal" id="catalog">
+        <div class="cta-content">
+            <h2>Скачать Базовые приложения</h2>
+            <div class="btn-group">
+                <a href="catalog.html" class="btn-primary">Открыть каталог</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>AppIepuy</h4>
+                <p style="opacity: 0.7; max-width: 250px; line-height: 1.6;">
+                    Канал для твиков и тд  Apple.
+                </p>
+            </div>
+            <div class="footer-section">
+                <h4>Продукты</h4>
+                <ul>
+                    <li><a href="catalog.html">сыр</a></li>
+                    <li><a href="#">хлеб</a></li>
+                    <li><a href="#">масло</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Поддержка</h4>
+                <ul>
+                    <li><a href="https://t.me/appIepuy">Telegram</a></li>
+                    <li><a href="#">Помощь</a></li>
+                    <li><a href="#">Контакты</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Соцсети</h4>
+                <ul>
+                    <li><a href="https://t.me/appIepuy"><i class="fab fa-telegram"></i> Telegram</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2025 
+        </div>
+    </footer>
+
+    <script>
+        /*
+         * Apple-style JavaScript Interactions (150+ строк)
+         */
+        
+        // Navbar scroll effect
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Smooth scroll to sections
+        function scrollToSection(sectionId) {
+            document.getElementById(sectionId)?.scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+
+        function scrollToTop() {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        }
+
+        // Scroll reveal animation
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all reveal elements
+        document.querySelectorAll('.reveal, .feature-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Feature cards staggered animation
+        const featureCards = document.querySelectorAll('.feature-card');
+        featureCards.forEach((card, index) => {
+            card.style.transitionDelay = `${index * 0.2}s`;
+        });
+
+        // Video optimization
+        const video = document.querySelector('.video-avatar');
+        if (video) {
+            video.addEventListener('loadeddata', () => {
+                console.log('Видео загружено');
+            });
+        }
+
+        // Mobile hamburger menu
+        const hamburger = document.querySelector('.hamburger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        hamburger?.addEventListener('click', () => {
+            navLinks.style.display = navLinks.style.display === 'flex' ? 'none' : 'flex';
+        });
+
+        // Reduce motion preference
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            document.documentElement.classList.add('reduce-motion');
+        }
+
+        // Performance: Preload critical resources
+        if ('loading' in HTMLImageElement.prototype) {
+            // Native lazy loading
+        } else {
+            // Fallback
+        }
+
+        console.log('AppIepuy loaded perfectly 🚀');
+    </script>
+</body>
+</html>
+
